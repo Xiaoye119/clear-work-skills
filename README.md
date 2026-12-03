@@ -1,71 +1,52 @@
 # Clear Work Skills
 
-把工作想清楚，也把工作说清楚。
+把工作想清楚，也把工作说清楚。使用时只需调用 **`$clear-work`**：它会按需求选择简短进展或完整汇报的做法。
 
-每次写汇报，最费劲的往往不是缺少材料，而是难以把大量过程压缩成别人能直接理解的一段话：为什么做？怎样才算做完？现在走到哪里？凭什么这样判断？还差什么？这个仓库把反复修改中形成的表达方法保存成可复用的 AI skills，减少每次从头解释、反复改稿的负担。
+## 技能结构
 
-## 当前可用：工作进展简述
+| 层次 | 技能 | 用途 |
+| --- | --- | --- |
+| 总入口 | [`clear-work`](skills/clear-work/SKILL.md) | 看表达对象和交付形式，选择合适的子技能 |
+| 子技能 | [`work-progress-brief`](skills/work-progress-brief/SKILL.md) | 用一段短文讲清工作的目的、进展、证据边界与下一步，默认约 100 字 |
+| 子技能 | [`work-report-storytelling`](skills/work-report-storytelling/SKILL.md) | 把多项工作组织成完整汇报：总判断、逐页目的、图形、口播及提词 |
 
-[`work-progress-brief`](skills/work-progress-brief/SKILL.md) 将任务背景、工作记录或多轮讨论整理成简短、可直接使用的进展说明，默认约 100 字，服从使用者指定的长度和格式。
+两个子技能都能显式调用，但默认自动选择由总入口负责。做一段工作进展时不会自动生成 PPT；准备答辩时也不会仅把工作缩写成一段话。它们使用同一组事实与成果状态，避免将实验、预研或预期收益写成已交付的结果。
 
-它围绕五件事组织内容：
-
-1. **为什么做**：解决什么问题、减少什么损失或创造什么价值。
-2. **整体怎么做、怎样算完成**：说明关键阶段和最终交付标准。
-3. **当前走到哪里**：把已经完成的工作放回整体路径中。
-4. **有什么证据和限制**：区分程序跑通、真实验证与正式交付，不夸大成熟度。
-5. **下一步做什么**：围绕关键缺口说明后续动作或所需条件。
-
-这些是组织事实的思路，不是必须填满的五个栏目。完成的任务不必强造缺口；未知信息不补编；四步完成两步也不等于工作量完成 50%。
-
-### 使用示例
-
-安装后，在支持 skills 的 Codex 会话中输入：
+## 使用
 
 ```text
-用 $work-progress-brief，根据我们刚刚讨论的事实，写一段100字以内的工作进展，给不熟悉细节的同事看。
+用 $clear-work，根据这些工作记录，给不熟悉项目的同事写一段100字以内的进展。
 ```
 
-也可以附上原始记录，说明读者和使用场景。它依赖你提供的事实及可访问的上下文，不会自动掌握其他项目的进度，也不保证一次生成即可免于复核。
+```text
+用 $clear-work，根据我的材料和现有PPT模板，先整理转正答辩的主线与每页目的，再按需要做图、写口播和修改PPT。
+```
 
-下面是虚构的通用示例：
-
-> 为减少人工对账，按规则确认、原型开发、真实账单验证、验收交付推进；目前原型完成，模拟账单验证通过，待财务提供真实账单后验证差异处理，达到约定准确率再交付。
+对于完整汇报，它先确定听众应当带走的判断，查清哪些证据足以支撑判断，再安排页面。图形用于说明关系：全景图讲工作范围，对比图讲迭代，架构图配实际证据讲设计能力。页面呈现结论和证据，口播解释它们为何重要，提词用于现场恢复思路。具体方法和图形示例在完整汇报子技能的 [`references/`](skills/work-report-storytelling/references/) 中。
 
 ## 安装
 
-这是文本指令型 skill，不需要安装 Python 或 npm 依赖。
-
-首次安装到 Codex 默认技能目录：
+三个技能都要放在同一个 Codex 技能目录下，以便总入口读取相邻的子技能。这个仓库中的技能是文本指令，不需要额外安装 Python 或 npm 依赖。
 
 ```bash
 git clone https://github.com/Xiaoye119/clear-work-skills.git
 mkdir -p ~/.codex/skills
-cp -R clear-work-skills/skills/work-progress-brief ~/.codex/skills/
+cp -R clear-work-skills/skills/clear-work clear-work-skills/skills/work-progress-brief clear-work-skills/skills/work-report-storytelling ~/.codex/skills/
 ```
 
-若设置了 `CODEX_HOME`，请使用该目录下的 `skills/`；若已经安装同名 skill，请先比较和保留自己的修改，再替换。让客户端重新加载技能，必要时开启新会话，然后通过 `$work-progress-brief` 调用。
+Windows PowerShell：
 
-## 后续考虑的方向（尚未实现）
-
-这个仓库希望逐步解决技术工作中的表达难题，目前只实现工作进展简述。以下方向先记录需求，未来结合实际使用再决定如何拆分或扩展 skill：
-
-| 方向 | 希望帮助讲清什么 |
-| --- | --- |
-| 论文阅读后的分享 | 研究解决什么问题、核心方法是什么、证据与局限在哪里、对自己的工作有何启发 |
-| 实现方案讲解 | 为什么采用这个方案、关键机制是什么、如何验证、有什么限制 |
-| 技术方案对齐 | 双方目标和约束是什么、哪些已达成一致、哪些取舍还需决定 |
-| 竞聘与技术成果表达 | 个人承担了什么、做出了什么贡献、结果由什么事实支撑 |
-
-这些方向暂未加入当前 skill 的触发范围和执行规则，不把未来计划写成已经具备的能力。
-
-## 仓库结构
-
-```text
-skills/
-└── work-progress-brief/
-    ├── SKILL.md
-    └── agents/openai.yaml
+```powershell
+git clone https://github.com/Xiaoye119/clear-work-skills.git
+$skillDir = Join-Path $env:USERPROFILE '.codex/skills'
+New-Item -ItemType Directory -Force -Path $skillDir | Out-Null
+Copy-Item -Path 'clear-work-skills/skills/clear-work', 'clear-work-skills/skills/work-progress-brief', 'clear-work-skills/skills/work-report-storytelling' -Destination $skillDir -Recurse
 ```
 
-后续优先依据真实使用中出现的问题做小幅改进；有独立用途时再增加 skill，避免让一个简短汇报工具承担所有写作任务。反馈可以提供已脱敏的原始记录、期望读者以及不满意的输出，避免提交内部材料或个人隐私。
+如果设置了 `CODEX_HOME`，将目标换成它的 `skills/`。已安装同名技能时先比较个人修改再更新。让客户端重新加载技能，必要时开启新会话，然后调用 `$clear-work`。
+
+## 范围与后续方向
+
+目前只有上面两个子技能。论文阅读分享、技术方案对齐等主题可以在出现真实使用需求后增加；当前不宣称已经具备这些独立流程。
+
+本仓库只保存可复用的方法，不包含某位员工的内部材料、公司截图或专属 PPT 模板。真实案例可以提供脱敏材料、预期读者和不满意的输出，以便针对性改进技能。

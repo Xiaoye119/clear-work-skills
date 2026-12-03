@@ -1,0 +1,4 @@
+interface:
+  display_name: "把工作想清楚、说清楚"
+  short_description: "统一入口：简短进展、完整汇报、PPT 主线与口播"
+  default_prompt: "请用 $clear-work，根据我的工作材料和表达对象，帮我把这项工作想清楚、说清楚。"
